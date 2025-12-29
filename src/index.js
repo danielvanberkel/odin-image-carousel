@@ -26,6 +26,11 @@ const ImageCarousel = (function () {
 			return img;
 		};
 
+		// Functions
+		const autoplay = function () {
+			setInterval(next, 5000);
+		};
+
 		const updateCarouselDisplay = function () {
 			slideContainer.style.left = `${slideIndex * -100}%`;
 			highlightSlideWithIndex(slideIndex);
@@ -136,6 +141,7 @@ const ImageCarousel = (function () {
 
 		// Initialize
 		initPagination();
+		autoplay();
 	};
 
 	return { createCarousel };
